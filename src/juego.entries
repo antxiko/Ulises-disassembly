@@ -1,0 +1,84 @@
+0x0103  # el cargador salta aqui
+0x2773  # estado inicial
+0x2832  # estado, de la tabla 0x488C
+0x2904  # estado, de la tabla 0x488C
+0x2913  # estado, de la tabla 0x488C
+0x292C  # estado, de la tabla 0x488C
+0x296A  # estado, de la tabla 0x488C
+0x29D4  # estado, de la tabla 0x488C
+0x2A34  # estado, de la tabla 0x488C
+0x2A5E  # estado, de la tabla 0x488C
+0x2A7A  # estado, de la tabla 0x488C
+0x2ADC  # tipo 0, antes
+0x2CD9  # estado, de la tabla 0x488C
+0x2CFA  # estado, de la tabla 0x48E2
+0x2E78  # estado, de la tabla 0x48A0
+0x2E7B  # estado, de la tabla 0x48A2
+0x2E9C  # tipo 3, antes
+0x2EC6  # tipo 9, antes
+0x2F30  # estado, de la tabla 0x48A4
+0x2F38  # estado, de la tabla 0x48A4
+0x2F3B  # estado, de la tabla 0x48A8
+0x2F5C  # estado, de la tabla 0x48AA
+0x2F89  # estado, de la tabla 0x48AA
+0x2F8A  # tipo 5, antes
+0x2FAA  # estado, de la tabla 0x48AE
+0x2FBF  # tipo 6, antes
+0x2FC2  # estado, de la tabla 0x48B0
+0x2FD0  # estado, de la tabla 0x48B2
+0x2FE8  # tipo 8, antes
+0x300A  # estado, de la tabla 0x48B8
+0x304C  # tipo 10, antes
+0x3095  # estado, de la tabla 0x48BA
+0x30A0  # tipo 11, antes
+0x30B3  # estado, de la tabla 0x48BC
+0x30BA  # estado, de la tabla 0x48BE
+0x3105  # tipo 13, antes
+0x3108  # estado, de la tabla 0x48C0
+0x3126  # estado, de la tabla 0x48C2
+0x3150  # estado, de la tabla 0x48C2
+0x3153  # tipo 15, antes
+0x3199  # estado, de la tabla 0x48C6
+0x31C3  # estado, de la tabla 0x48CA
+0x31E3  # estado, de la tabla 0x48CC
+0x31F1  # estado, de la tabla 0x48CE
+0x31FC  # estado, de la tabla 0x48CE
+0x321E  # tipo 19, antes
+0x3288  # estado, de la tabla 0x48D2
+0x3293  # estado, de la tabla 0x48D4
+0x329C  # tipo 21, antes
+0x32D8  # estado, de la tabla 0x48D6
+0x32DB  # estado, de la tabla 0x48D8
+0x32F8  # estado, de la tabla 0x48DA
+0x330C  # estado, de la tabla 0x48DA
+0x3313  # tipo 24, antes
+0x3345  # estado, de la tabla 0x48E0
+0x335E  # estado, de la tabla 0x48E6
+0x336B  # estado, de la tabla 0x48EA
+0x3378  # estado, de la tabla 0x48EA
+0x3385  # estado, de la tabla 0x48EE
+0x338D  # estado, de la tabla 0x48F2
+0x3394  # estado, de la tabla 0x48F6
+0x33B2  # estado, de la tabla 0x48F6
+0x4A0A  # tipo 1, antes
+0x8022  # la interrupcion
+0x8054  # gancho
+0x82E4  # estado, de la tabla 0x48DE
+0x8715  # orden 0 de la partitura
+0x871F  # orden 1 de la partitura
+0x8730  # orden 2 de la partitura
+0x8777  # orden 3 de la partitura
+0x8780  # orden 5 de la partitura
+0x879D  # orden 4 de la partitura
+0x87BA  # orden 6 de la partitura
+0x87C5  # orden 7 de la partitura
+0x87D8  # orden 8 de la partitura
+0x87EB  # orden 9 de la partitura
+0x87F7  # orden 14 de la partitura
+0x880D  # orden 10 de la partitura
+0x8832  # orden 11 de la partitura
+0x884C  # orden 12 de la partitura
+0x8859  # orden 13 de la partitura
+0x2786  # estado del final: 0x2CEE lo pone en 0x0122
+0x2A92  # las cuerdas que cuelgan, de la lista 0x7B2F
+0x2AC0  # las cuerdas tendidas, de la lista 0x7B2F

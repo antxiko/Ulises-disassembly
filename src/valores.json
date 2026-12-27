@@ -1,0 +1,351 @@
+{
+ "bios": {
+  "56": "FILVRM: llena un trozo de VRAM",
+  "5c": "LDIRVM: de la memoria a la VRAM",
+  "5f": "CHGMOD: cambia de pantalla",
+  "62": "CHGCLR: cambia los colores",
+  "141": "SNSMAT: una fila del teclado",
+  "d5": "GTSTCK: la palanca",
+  "d8": "GTTRIG: el disparo",
+  "1c": "CALSLT: llama a la BIOS"
+ },
+ "clase": {
+  "8d58": "mando",
+  "8d59": "mando",
+  "8d88": "tope",
+  "98c6": "hace",
+  "98d4": "marcas",
+  "997e": "marcas",
+  "98c3": "marcas"
+ },
+ "campo": {
+  "0": "marcas",
+  "1": "lado",
+  "b": "tipo",
+  "3": "estado"
+ },
+ "enum": {
+  "tipo": {
+   "0": "el heroe",
+   "1": "el martillo",
+   "2": "donde salen arpias",
+   "3": "la arpia",
+   "4": "donde salen rocas",
+   "5": "la roca",
+   "6": "la arania",
+   "7": "donde salen centauros",
+   "8": "el centauro",
+   "9": "la flecha",
+   "a": "la serpiente",
+   "b": "el espectro",
+   "c": "un trozo de la serpiente",
+   "d": "el fuego",
+   "e": "donde salen guerreros",
+   "f": "el guerrero",
+   "10": "el cerdo",
+   "11": "la cabeza del guerrero",
+   "12": "donde salen esqueletos",
+   "13": "el esqueleto",
+   "14": "los huesos",
+   "15": "la estatua",
+   "16": "el corazon",
+   "17": "la puerta de los fantasmas",
+   "18": "el fantasma",
+   "19": "la tormenta",
+   "1a": "el letrero ULISES",
+   "1b": "el heroe del final",
+   "1c": "el letrero ULISES del final",
+   "1d": "la arpia del final",
+   "1e": "la estatua del final",
+   "1f": "la otra arpia del final",
+   "20": "el FIN",
+   "21": "el GAME OVER"
+  },
+  "hace": {
+   "0": "en el suelo",
+   "1": "muerto",
+   "2": "salta",
+   "3": "en una cuerda que cuelga",
+   "4": "tira el martillo",
+   "5": "cae",
+   "6": "agachado",
+   "7": "en una cuerda tendida",
+   "8": "el final",
+   "9": "se ahoga"
+  }
+ },
+ "bits": {
+  "mando": {
+   "0": "arriba",
+   "1": "abajo",
+   "2": "izquierda",
+   "3": "derecha",
+   "4": "disparo",
+   "5": "RETURN",
+   "6": "parar",
+   "7": "abandonar"
+  },
+  "hace": {},
+  "tope": {
+   "2": "esta al principio",
+   "3": "esta al final",
+   "4": "va a la izquierda",
+   "5": "va a la derecha"
+  },
+  "marcas": {
+   "7": "viva",
+   "6": "nacida aqui",
+   "5": "no se pinta",
+   "2": "hay que quitarla",
+   "1": "no se guarda al salir",
+   "0": "sale de la lista del nivel"
+  },
+  "lado": {
+   "7": "da con la cabeza",
+   "6": "pisa suelo",
+   "5": "pared a la derecha",
+   "4": "pared a la izquierda",
+   "3": "ya ha empezado",
+   "2": "mira a la izquierda"
+  },
+  "tipo": {},
+  "estado": {}
+ },
+ "param": {
+  "43ea": {
+   "A": "por cuanto",
+   "DE": "lo que se multiplica"
+  },
+  "812d": {
+   "HL": "direccion de la VRAM",
+   "A": "el byte"
+  },
+  "84e6": {
+   "HL": "la partitura del canal A",
+   "DE": "la del canal B",
+   "BC": "la del canal C"
+  },
+  "8113": {
+   "A": "registro del PSG",
+   "C": "valor"
+  },
+  "80cc": {
+   "A": "fila del teclado",
+   "E": "bit de la tecla"
+  },
+  "8078": {
+   "HL": "que teclas se miran"
+  },
+  "3d5f": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "3d79": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "450b": {
+   "HL": "de donde sale",
+   "IY": "su ficha"
+  },
+  "8174": {
+   "HL": "hasta donde",
+   "DE": "desde donde"
+  },
+  "4348": {
+   "L": "tipo"
+  },
+  "38dd": {
+   "L": "tipo",
+   "C": "postura"
+  },
+  "811b": {
+   "IX": "que rutina"
+  },
+  "888c": {
+   "HL": "el sonido"
+  },
+  "3d95": {
+   "B": "linea",
+   "C": "columna"
+  },
+  "8140": {
+   "HL": "de donde",
+   "DE": "direccion de la VRAM",
+   "BC": "cuantos bytes"
+  },
+  "41ed": {
+   "C": "desde que postura"
+  },
+  "2db0": {
+   "A": "tipo"
+  },
+  "455f": {
+   "HL": "de donde sale",
+   "IY": "desde que ficha",
+   "B": "cuantas"
+  },
+  "4575": {
+   "A": "tipo",
+   "IY": "desde que ficha",
+   "B": "cuantas"
+  },
+  "2797": {
+   "E": "cuantos cuadros"
+  },
+  "8530": {
+   "A": "en que canal",
+   "HL": "la partitura"
+  },
+  "281d": {
+   "HL": "la partitura del canal A",
+   "DE": "la del canal B",
+   "BC": "la del canal C"
+  },
+  "3cf4": {
+   "HL": "ocho bytes",
+   "DE": "direccion de la VRAM"
+  },
+  "4345": {
+   "L": "tipo"
+  },
+  "417b": {
+   "IY": "la animacion"
+  },
+  "81ab": {
+   "HL": "donde",
+   "B": "cuantas",
+   "C": "lineas"
+  },
+  "8218": {
+   "HL": "el dibujo",
+   "BC": "sus medidas"
+  },
+  "8182": {
+   "HL": "donde",
+   "A": "con que",
+   "B": "columnas",
+   "C": "lineas"
+  },
+  "2ba5": {
+   "A": "que zona"
+  },
+  "4088": {
+   "IY": "la animacion"
+  },
+  "40a3": {
+   "IY": "el salto",
+   "C": "cuanto sube"
+  },
+  "4180": {
+   "IY": "el recorrido"
+  },
+  "2df6": {
+   "IY": "la animacion"
+  },
+  "4151": {
+   "IY": "la animacion"
+  },
+  "4115": {
+   "IY": "la animacion"
+  },
+  "2d3a": {
+   "A": "tipo"
+  },
+  "2d07": {
+   "A": "tipo"
+  },
+  "2e23": {
+   "A": "tipo",
+   "HL": "quien lo suelta",
+   "BC": "por la derecha",
+   "DE": "por la izquierda"
+  },
+  "2d74": {
+   "IY": "el otro"
+  },
+  "2d5a": {
+   "IY": "el heroe"
+  },
+  "83ed": {
+   "B": "cuantos",
+   "DE": "los sitios",
+   "HL": "el dibujo"
+  },
+  "2dbc": {
+   "A": "cuanto",
+   "IY": "su suelo"
+  },
+  "4789": {
+   "BC": "las listas"
+  },
+  "422f": {
+   "A": "desde que ficha"
+  },
+  "8466": {
+   "HL": "unos",
+   "DE": "los otros",
+   "BC": "cuantos"
+  },
+  "3099": {
+   "IY": "la animacion"
+  },
+  "337c": {
+   "IY": "el recorrido"
+  },
+  "336f": {
+   "IY": "el recorrido"
+  },
+  "31c7": {
+   "IY": "el recorrido"
+  },
+  "82b0": {
+   "HL": "direccion de la VRAM"
+  }
+ },
+ "deja": {
+  "43fd": {
+   "A": "numero al azar"
+  },
+  "43ea": {
+   "HL": "el producto"
+  },
+  "3d5f": {
+   "DE": "direccion de la VRAM"
+  },
+  "3d79": {
+   "DE": "direccion en el cuadro"
+  },
+  "4588": {
+   "BC": "el numero con signo"
+  },
+  "38dd": {
+   "HL": "el dibujo",
+   "BC": "sus medidas"
+  },
+  "8078": {
+   "A": "las teclas"
+  },
+  "8090": {
+   "A": "la palanca"
+  },
+  "2db0": {
+   "BC": "alto y ancho"
+  },
+  "4457": {
+   "HL": "lo lejos que esta el heroe"
+  },
+  "883b": {
+   "DE": "por donde iba"
+  },
+  "8068": {
+   "A": "las teclas"
+  },
+  "446c": {
+   "A": "lo lejos que esta a lo alto"
+  },
+  "45dc": {
+   "A": "el dato de la cuerda"
+  }
+ }
+}

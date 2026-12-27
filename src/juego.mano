@@ -1,0 +1,446 @@
+# Ulises: lo escrito a mano
+L 0x0103 arranque La pantalla y las variables; no vuelve
+L 0x010A al_titulo Se acabo la partida: el titulo
+L 0x010F a_jugar Empieza una partida
+L 0x0110 otra_partida A dice si es el titulo (1) o una partida (0)
+L 0x0119 vuelta Llama una y otra vez al estado del juego
+L 0x011E salta_al_estado Salta a la rutina que diga 0x0122
+L 0x2755 empieza Las variables, las fichas, la zona 0 y el marcador
+L 0x2773 un_cuadro Una vuelta: el mando, las pausas y el juego
+L 0x2786 un_cuadro_del_final Lo mismo, con el FIN en la pantalla: el disparo lleva al titulo
+L 0x2797 espera_cuadros Espera a que pasen los cuadros de E
+L 0x27A2 variables_de_partida Tres vidas, y todo lo demas a cero
+L 0x27D1 pon_al_heroe La ventana y el heroe, en su sitio de salida
+L 0x27E1 borra_fichas Las fichas de los personajes, a cero
+L 0x27F7 mira_teclas BS abandona y STOP para
+L 0x280A espera_soltar Espera a que suelten la pausa
+L 0x2812 espera_pulsar Espera a que la pulsen
+L 0x281A calla Los tres canales, en silencio
+L 0x281D musica_hl Toca tres partituras; aqui se entra por delante
+L 0x2826 musica_del_titulo La musica, en tres canales
+L 0x2832 h_en_el_suelo Quieto o andando: mira el mando, y apunta donde ha pisado por ultima vez
+L 0x2863 h_empieza_a_saltar Hacia arriba, o hacia un lado si lleva la palanca
+L 0x2888 h_anda O se agacha, o cambia de lado
+L 0x2904 h_salta El salto, hasta que pisa
+L 0x2913 h_agachado Mientras dure la tecla de abajo
+L 0x292C h_muerto Unos huesos un rato; y vuelve donde piso por ultima vez
+L 0x296A h_cuerda_que_cuelga Sube, baja o salta de ella
+L 0x299F h_sube_o_baja Hasta el final de la cuerda; las de los extremos llevan a otra zona
+L 0x29D4 h_cuerda_tendida Colgado de las manos, hacia un lado o al otro
+L 0x2A34 h_tira_el_martillo Uno solo en el aire
+L 0x2A5E h_cae Hasta que pisa
+L 0x2A7A h_se_ahoga Ha caido al agua
+L 0x2A81 agarra_la_cuerda Se queda quieto en ella
+L 0x2A92 toca_cuerda_que_cuelga Salta hacia ella y se agarra, centrado
+L 0x2A9D cuelga_de_la_cuerda Se agarra y se centra en ella
+L 0x2AC0 toca_cuerda_tendida Se agarra con las manos
+L 0x2ADC t_heroe Lo de cada vuelta: si gana, si muere, el agua, el truco, lo que toca y el martillo
+L 0x2B10 heroe_parpadea Lo que dura el respiro tras morir
+L 0x2B2A heroe_al_agua Mira si ha caido al mar
+L 0x2B5F heroe_al_vacio O por debajo de la pantalla
+L 0x2B6D heroe_acaba_el_tiro Vuelve a lo que estaba haciendo
+L 0x2B83 heroe_mira_el_disparo Y pasa a tirar el martillo
+L 0x2BA5 pon_zona Prepara la zona A: el mapa, las piezas y los colores
+L 0x2BFD sube_de_zona Por arriba de la cuerda, a la zona siguiente
+L 0x2C14 entra_en_zona Coloca la ventana y al heroe, y lo cuelga de la cuerda
+L 0x2C25 baja_de_zona Por abajo de la cuerda, a la zona anterior
+L 0x2C3F coloca_en_zona La ventana, el heroe y el lado; y monta la zona
+L 0x2C52 entrada_por_arriba Donde se aparece al bajar a la zona B
+L 0x2C58 entrada_por_abajo Donde se aparece al subir a la zona B
+L 0x2C5B busca_entrada La entrada B de la tabla
+L 0x2C6F titulo_pasea En el titulo, la ventana pasea sola por las cuatro zonas
+L 0x2CD9 h_final Las doce estatuas: el FIN
+L 0x2CFA ulises_desfila El heroe cruza la pantalla del final
+L 0x2D07 suelta_si_cabe Elige lado al azar para lo que suelta, si no hay otro ya
+L 0x2D26 suelta_con_lado Crea la ficha y le pone el lado
+L 0x2D3A suelta_de_uno_en_uno Si no hay ninguno de ese tipo
+L 0x2D47 suelta_hacia_su_lado Hacia donde mira quien lo suelta
+L 0x2D5A choca_con_el_heroe Acarreo si le da; agachado, ocupa menos
+L 0x2D74 chocan Acarreo si se tocan IX e IY; si era el martillo, suena
+L 0x2DB0 medidas BC, las medidas para chocar del tipo A
+L 0x2DBC cerca_del_borde Acarreo si le queda poco suelo por delante
+L 0x2DF6 anda_y_se_vuelve Por su suelo, de borde a borde
+L 0x2E12 se_da_la_vuelta Cambia de lado
+L 0x2E23 suelta_en_el_suelo Lo crea por un lado y lo baja hasta que pisa
+L 0x2E73 no_ha_podido No habia suelo: se quita
+L 0x2E78 martillo_vuela Recto
+L 0x2E7B salen_arpias Cerca del heroe, por la derecha o por la izquierda
+L 0x2E9C t_arpia Con un martillazo cae; si toca al heroe, lo mata
+L 0x2EC6 mata_al_heroe Si le toca y no esta en respiro
+L 0x2EE8 pierde_una_vida Y si era la ultima, GAME OVER
+L 0x2F30 arpia_vuela Aletea y avanza
+L 0x2F38 sigue_recto Suma su velocidad, y nada mas
+L 0x2F3B salen_rocas Desde arriba
+L 0x2F5C roca_rueda Rebota hacia el heroe cada vez que pisa
+L 0x2F69 roca_en_el_suelo Puede volver a elegir lado
+L 0x2F89 nada_5 Un ret: no hace nada
+L 0x2F8A t_roca El martillo la manda hacia arriba
+L 0x2FAA arania_sube_y_baja Por su hilo
+L 0x2FBF t_mata Mata al heroe si lo toca, y nada mas
+L 0x2FC2 salen_centauros Andando por el suelo
+L 0x2FD0 centauro_dispara Anda de un lado a otro y tira flechas
+L 0x2FE8 t_centauro Con un martillazo se queda tumbado
+L 0x300A serpiente_tira Mira al heroe y le suelta un espectro
+L 0x304C t_serpiente Seis martillazos, y se deshace en cuatro trozos
+L 0x3095 espectro_vuela Recto, cambiando de dibujo
+L 0x3099 anima_y_sigue La animacion, y su velocidad
+L 0x30A0 t_espectro El martillo lo sube ocho puntos
+L 0x30B3 trozo_vuela Dando vueltas
+L 0x30BA fuego_crece Le salen hasta cuatro lenguas, y se le vuelven a ir
+L 0x3105 t_fuego Quema
+L 0x3108 salen_guerreros Si no hay ya un cerdo
+L 0x3126 guerrero_anda Al cabo de un rato se vuelve cerdo
+L 0x3137 guerrero_a_cerdo Cambia de tipo y corre el doble
+L 0x3150 decapitado_sigue Sin cabeza, sigue andando
+L 0x3153 t_guerrero_o_cerdo Con un martillazo, al guerrero se le va la cabeza y el cerdo sale volando
+L 0x3199 cerdo_corre Al cabo de un rato se vuelve guerrero
+L 0x31AA cerdo_a_guerrero Cambia de tipo y va a la mitad
+L 0x31C3 cabeza_vuela Hacia atras, y cae
+L 0x31C7 vuela_y_se_quita El recorrido, y fuera
+L 0x31D5 dibujo_de_su_lado El de la derecha o el de la izquierda
+L 0x31E3 salen_esqueletos Por el suelo
+L 0x31F1 esqueleto_anda De borde a borde, con sus cuatro huesos
+L 0x31FC esqueleto_se_rehace Los huesos vuelven a subir de uno en uno
+L 0x321E t_esqueleto Tira huesos; si toca al heroe se los echa, y con un martillazo se desmorona un rato
+L 0x323A esqueleto_choca Espera para el hueso siguiente, y mira a quien toca
+L 0x3288 huesos_caen Un trozo por los aires
+L 0x3293 estatua_llora Cambia de dibujo a cada paso
+L 0x329C t_estatua Al tocarla desaparece: una menos, y tres vidas otra vez
+L 0x32D8 corazon_sube Despacio
+L 0x32DB salen_fantasmas Cada uno, un rato despues del anterior
+L 0x32EA suelta_fantasma Desde su puerta
+L 0x32F8 fantasma_persigue Va hacia el heroe
+L 0x330C fantasma_aturdido Quieto, dando manotazos
+L 0x3313 t_fantasma El martillo lo para veinte vueltas, y luego desaparece
+L 0x333B pon_letrero_ulises El titulo, por encima del paseo
+L 0x3345 letrero_quieto Siempre en el mismo sitio de la pantalla
+L 0x335E final_estatua_llega Recorre lo suyo y se queda
+L 0x336B final_arpia_llega Lo mismo, volando
+L 0x336F llega_y_pasa Un recorrido, y al estado siguiente
+L 0x3378 final_arpia_se_va Con lo que ha venido a buscar
+L 0x337C recorre_y_se_quita Un recorrido, y fuera
+L 0x3385 final_arpia_se_va_2 Por el otro lado
+L 0x338D final_letrero_baja FIN
+L 0x3394 game_over_baja Ocho pasos, y se para
+L 0x33B2 game_over_quieto Hasta que el heroe reaparece
+L 0x33E9 dibuja_el_final Lo mismo, con la tormenta, y sin que la ventana siga a nadie
+L 0x3405 dibuja_todo El fondo, los personajes, lo del cielo y la pantalla
+L 0x3426 sigue_al_heroe Corre la ventana para que el heroe quede dentro
+L 0x345D corre_a_la_izquierda La ventana hacia la izquierda
+L 0x3473 corre_a_la_derecha La ventana hacia la derecha
+L 0x3489 tope_derecho No pasa del final del nivel
+L 0x34A7 va_a_la_izquierda Resta lo que corre y monta lo que entra
+L 0x34BF tope_izquierdo Ni del principio
+L 0x34E2 corre_losetas_izq Corre el mapa de losetas y monta las columnas de la derecha
+L 0x351C corre_losetas_der Lo mismo al reves
+L 0x3549 monta_columna Una columna de losetas, sacada de los bloques
+L 0x3598 bloque_4 Cuatro bytes por bloque; con la columna impar, los de la derecha
+L 0x35A7 bloque_dos E = el caracter de arriba y D = el de abajo
+L 0x35AC pon_loseta_bajando Escribe la loseta y baja una fila
+L 0x35BA monta_ventana Monta la ventana entera
+L 0x35D6 pinta_todo Pinta y vuelca el cuadro
+L 0x35DC pinta_sin_volcar El fondo, en el cuadro
+L 0x35DF pinta_fondo Las losetas al cuadro
+L 0x3637 pinta_loseta Ocho bytes, sacados con la pila
+L 0x3661 borra_cuadro El cuadro montado, todo con la loseta 0
+L 0x36C0 pinta_personajes Pinta las fichas, de la ultima a la primera
+L 0x36F5 lo_de_delante Si hay decorado delante, que lo tape
+L 0x3756 tapado Lo pinta con lo de delante
+L 0x375E pinta_personaje Una figura: simple, de varias partes o con sprites
+L 0x37A5 pinta_con_extra Una figura y las partes que diga la ficha
+L 0x37D2 pinta_partes_1 Una a una
+L 0x3825 ultima_parte Si va del reves, empieza por la ultima
+L 0x3835 pinta_recortada Donde empieza y cuanto se pinta de la figura
+L 0x38B8 recorta Que trozo de la figura se ve; acarreo si nada
+L 0x38DD busca_dibujo HL, el dibujo del tipo L y la postura C
+L 0x3902 medidas_del_dibujo Ancho, alto y si va sin mascara
+L 0x390D pinta_con_sprites La figura son sprites, dos por trozo: uno por color
+L 0x398E mete_sprite Un sprite mas a la lista: Y, X, dibujo y color
+L 0x39C2 copia_dibujo Los 32 bytes del sprite, del derecho o del reves
+L 0x3A11 vuelca_sprites Los dibujos y la tabla de sprites, a la VRAM
+L 0x3A27 vuelca_tabla La tabla de sprites a la VRAM
+L 0x3A33 pon_colores Pone el color de la figura en las celdas que toca
+L 0x3A84 color_de_la_zona Que color toca, segun la zona del nivel
+L 0x3ABD elige_pintor Que rutina pinta: del derecho o del reves, corrida o no
+L 0x3AC0 pinta_recortado Pinta en el bufer el trozo visible del dibujo, fila a fila
+L 0x3AED elige_forma Que rutina pinta: del derecho o del reves, corrida o encima
+L 0x3AFC pinta_fila Una fila del dibujo: mascara y dibujo por medias columnas (o al reves si esta girado)
+L 0x3B09 pinta_a Media celda con mascara, del derecho
+L 0x3B1C pinta_a2 La otra media
+L 0x3B30 fila_del_reves Una fila del dibujo, dada la vuelta con la tabla
+L 0x3B49 pinta_b Media celda con mascara, del reves
+L 0x3B67 pinta_b2 La otra media
+L 0x3BDF pinta_d2 La otra media
+L 0x3C22 pinta_c0 Empieza por la segunda media
+L 0x3C32 pinta_c Media celda sin mascara, con un borde vacio alrededor
+L 0x3C4A pinta_c2 La otra media
+L 0x3C5F pinta_d0 Empieza por la segunda media
+L 0x3C6F pinta_d Lo mismo, del reves
+L 0x3C8D pinta_impar_girada Girada, media columna impar
+L 0x3CA2 linea_mas_abajo HL, la fila de losetas siguiente
+L 0x3CAC borra_sprites Los 32 sprites, fuera de la pantalla
+L 0x3CBE sitio_de_la_figura Su X y su Y en el cuadro
+L 0x3CC4 x_de_la_ficha Su X, en medias losetas
+L 0x3CCA x_en_cuartos La X, de cuatro en cuatro puntos
+L 0x3CDD vuelca_cuadro En el cambio de cuadro, lleva a la VRAM los dibujos y los colores
+L 0x3CF2 vuelca_fila Una fila de 30 caracteres de la zona
+L 0x3CF4 vram_8 Escribe 8 bytes de HL en la VRAM, en DE
+L 0x3D5F dir_vram DE, la direccion de B y C en la pantalla
+L 0x3D79 dir_cuadro DE, la direccion de B y C en el cuadro
+L 0x3D95 dir_color HL, el color de esa celda en el cuadro
+L 0x3DB1 sitio_del_cuadro DE, donde se monta el cuadro
+L 0x3DB5 sitio_en_vram DE, donde va en la VRAM
+L 0x3DC5 pinta_parte Una parte de la figura, recortada
+L 0x3DCB se_ve_a_lo_ancho Acarreo si no se ve a lo ancho
+L 0x3E09 se_ve_a_lo_alto Acarreo si no se ve a lo alto
+L 0x3E72 prepara_cuadro Las direcciones del cuadro y las rutinas de borrar
+L 0x3EA0 trozo_que_se_repite Copia ocho bytes de la loseta vacia
+L 0x3EBF nada Un ret: no hace nada
+L 0x3EC0 nada_2 Un ret: no hace nada
+L 0x3FD1 borra_linea Una linea del cuadro, de dos en dos bytes, con la pila
+L 0x3FF8 mueve_a_todos Recorre las fichas y llama a la rutina de cada una
+L 0x3FFC mueve_uno_a_uno Hasta el 0xFF del final
+L 0x401E mueve_a_uno Su rutina, y despues la de su estado
+L 0x404D a_su_estado IY, la rutina de su estado
+L 0x4064 llama_a_su_rutina Salta a la de IY
+L 0x4072 salta_hl jp (hl)
+L 0x4088 cae_y_choca Anima, cae y mira las losetas
+L 0x40A3 salto El salto: sube frenando y cae cada vez mas deprisa
+L 0x40E0 sube_en_el_salto La mitad de subida
+L 0x410F acaba_el_salto Al suelo
+L 0x4115 anda_o_sube Un paso, o el que sigue si no hay suelo
+L 0x4151 vuela_al_heroe Va derecho hacia el heroe unos pasos
+L 0x417B anima_a La animacion que no mira hacia donde va
+L 0x4180 sigue_recorrido Una animacion y un recorrido: tramo a tramo
+L 0x419E pon_vx La velocidad en X, segun hacia donde mira
+L 0x41AC tramo_siguiente Cuanto dura y las dos velocidades
+L 0x41E5 elige_trozo Que trozo de la animacion toca
+L 0x41ED elige_lado Dos posturas mas alla si mira a la izquierda
+L 0x41F5 anima_una La postura siguiente
+L 0x420C suma_velocidad Suma la velocidad a la posicion
+L 0x422F pon_en_juego Mira que cosas del nivel caen en la ventana y crea sus fichas
+L 0x4274 crea_objeto Llena la ficha de 16 bytes del objeto IX con la entrada IY de la lista
+L 0x4295 siguiente_de_lista Siguiente entrada de la lista de objetos (4 bytes)
+L 0x429C fin_aparcados Cierra la lista de apartados
+L 0x429F apunta_ficha Marca de donde ha salido
+L 0x42A9 copia_al_nivel Pasa la cosa a la lista viva del nivel
+L 0x42C2 sigue_en_ventana Acarreo si la ficha queda fuera de la ventana
+L 0x42CA sale_de_la_ventana Quita la ficha y guarda donde se ha quedado
+L 0x42DB guarda_ficha Apunta en la lista donde se ha quedado
+L 0x4308 su_sitio_en_el_nivel HL, de donde ha salido en la lista; Z si de ningun sitio
+L 0x4316 cae_en_ventana Acarreo si esa X queda fuera de la ventana
+L 0x4345 datos_del_tipo IY, los siete bytes de su tipo
+L 0x4348 datos_de_tipo_l Lo mismo, del tipo L
+L 0x435B vuelve_a_poner Vuelve a crear los que se quedaron fuera y entran otra vez
+L 0x43B6 cosa_en_ventana Lo mismo, con una cosa de la lista
+L 0x43C2 busca_hueco IX, una ficha libre de las de los demas; acarreo si no hay
+L 0x43EA multiplica HL = A x DE
+L 0x43FD azar Un numero al azar en A
+L 0x4417 guarda_azar Guarda la semilla nueva y da su byte bajo
+L 0x441E paso_de_anima La postura siguiente, de C a B
+L 0x4428 empieza_postura Pone la primera postura
+L 0x4457 distancia_x HL, lo lejos que esta el heroe; acarreo segun el lado
+L 0x4460 resta_x Compara HL y DE
+L 0x446C distancia_y A, lo lejos que esta a lo alto; acarreo segun el lado
+L 0x4477 apunta_al_heroe Pone la velocidad que lleva hacia el
+L 0x44AB se_cortan_en_x Acarreo si se cortan a lo ancho
+L 0x44CD se_cortan_en_y Acarreo si se cortan a lo alto
+L 0x44DB tamano_del_tipo Ancho y alto del tipo
+L 0x44DE medidas_de_l Lo mismo, del tipo L
+L 0x44EF entre Acarreo si se cortan dos tramos de un byte
+L 0x44F7 borra_su_ficha A cero, y viva
+L 0x450B crea_ficha Llena la ficha IY con los datos de HL
+L 0x453F crea_tipo El tipo y el dibujo del objeto creado
+L 0x4550 busca_hueco_desde Un hueco desde IY, entre B fichas
+L 0x4554 libre_mira Mira si la ficha esta en uso
+L 0x455F suelta_algo Crea una ficha en un hueco de los que hay desde IY
+L 0x4575 hay_uno_asi Acarreo si no hay ninguno de ese tipo
+L 0x4588 con_signo BC, C con su signo
+L 0x458F mira_suelos Con que ha topado, en los bits altos de +1
+L 0x45A4 mira_los_suelos Los suelos y paredes de esta pantalla
+L 0x45B7 mira_cuerdas Si toca una cuerda, llama a su rutina
+L 0x45CA toca_de_lado Lo mismo a los lados
+L 0x45D2 a_su_rutina Salta a la rutina de la cuerda, con su dato en A
+L 0x45DC que_cuerda Que cuerda toca; su dato en A
+L 0x45E9 mira_las_cuerdas Las cuerdas de esta pantalla
+L 0x45FC recorre_obstaculos Uno a uno: acarreo si lo corta en X y en Y
+L 0x4654 obstaculo_siguiente Pasa al siguiente, o acaba si ya ha topado por los dos lados
+L 0x4667 topa_con_este Lo corta: por que lado ha entrado
+L 0x4678 por_arriba_o_abajo Lo coloca encima o debajo
+L 0x46B1 por_los_lados Lo coloca a un lado
+L 0x46D9 hay_uno Solo queria saber si hay algo
+L 0x46DD encima Se queda de pie encima
+L 0x4702 debajo Da con la cabeza
+L 0x4789 lista_de_la_pantalla IY, los obstaculos de la pantalla en que esta; Z si no hay
+L 0x478C lista_de_la_pantalla_2 Lo mismo, de la pantalla que diga L
+L 0x4792 abre_lista IY, la lista; B, cuantos lleva
+L 0x4A0A nada_3 Un ret: no hace nada
+L 0x8000 quita_gancho Repone el gancho
+L 0x8022 la_interrupcion Guarda todo y llama a la rutina 0x0038 de la BIOS
+L 0x8054 en_cada_cuadro El gancho: cuenta el cuadro y toca la musica
+L 0x8068 lee_mando Teclas, cursores y palancas, en un byte
+L 0x8078 lee_teclas C, las teclas de la lista HL
+L 0x8090 lee_palancas Las dos palancas y el cursor
+L 0x80B7 suma_direccion Los bits de una direccion de la palanca
+L 0x80CC mira_tecla Fila A del teclado, teclas E
+L 0x80D7 pon_colores_bios Fondo y borde negros
+L 0x80E4 pon_pantalla SCREEN 2, sprites de 16 y la VRAM a cero
+L 0x8113 al_registro C al registro A del PSG
+L 0x811B llama_bios La rutina IX de la BIOS
+L 0x812D a_vram A en la direccion HL de la VRAM
+L 0x8140 copia_a_vram BC bytes de HL a la VRAM
+L 0x814D copia_vram_byte Copia un byte
+L 0x8158 prepara Variables, pantalla y marcador
+L 0x816B prepara_pantalla Colores, SCREEN 2 e interrupcion
+L 0x8174 borra_de_a De DE a HL, a cero
+L 0x8182 rectangulo_lleno Bytes a A en el cuadro
+L 0x81AB borra_celdas Pone celdas a A en la VRAM
+L 0x81DE borra_el_cuadro La ventana, en negro
+L 0x81F1 fila_del_mapa La fila siguiente del mapa
+L 0x81F8 linea_de_abajo HL, la linea siguiente de la pantalla
+L 0x8212 pinta_marcador_entero El marcador
+L 0x8218 pinta_dibujo Un dibujo de losetas de 16 bytes
+L 0x8265 pinta_en_medias Un dibujo de media loseta de ancho por paso
+L 0x826A pinta_bloque_col Una columna del bloque
+L 0x8280 linea_de_medias Una linea de ese dibujo
+L 0x828B copia_de_vram Copia de la VRAM a la memoria
+L 0x82B0 de_vram A, lo que hay en la direccion HL
+L 0x82BF esparce_la_lluvia Veinte gotas, al azar
+L 0x82E4 t_tormenta Trueno y lluvia
+L 0x8302 relampago Cuatro vueltas cambiando el color del borde
+L 0x8317 llueve Cada gota, a su paso
+L 0x8339 gota_nueva Arriba del todo
+L 0x8350 pinta_el_cielo En la zona 0, si hay tormenta, mas claro y con lluvia
+L 0x836D pinta_la_lluvia Las gotas, sobre el cuadro
+L 0x83A9 pinta_vidas_y_corazones El marcador
+L 0x83AF pinta_vidas Las que quedan
+L 0x83CE pinta_corazones Los de las estatuas
+L 0x83ED pinta_unos_cuantos B veces el dibujo HL, donde digan los sitios de DE
+L 0x8409 pinta_uno_del_marcador El dibujo apuntado
+L 0x840F mueve_el_fondo Las olas en la zona 0, el agua en la 1 y el fuego en la 3
+L 0x842B mueve_las_olas Un punto hacia un lado, con las dos losetas del mar
+L 0x8438 mueve_una_ola Los 31 bytes
+L 0x844C guarda_las_olas Como estan al principio
+L 0x8458 mueve_el_fuego Cambia 24 losetas por otras 24, y a la vuelta siguiente al reves
+L 0x8466 intercambia Cambia BC bytes de HL por los de DE
+L 0x8475 mueve_el_agua Cambia unas losetas por otras, y a la vuelta siguiente al reves
+L 0x849E truco E y V a la vez, colgado de una cuerda: no se pierden vidas
+L 0x84D5 guarda_vuelta Guarda DE en la pila del canal
+L 0x84E6 pon_musica HL, DE y BC, las tres partituras
+L 0x8514 esta_libre Z si el canal A calla
+L 0x8522 mira_canal_b El canal B
+L 0x8529 mira_canal_a El canal A
+L 0x8530 prepara_canal Pone el guion HL en el canal A: envolventes vacias, pila, en marcha
+L 0x8584 toca Un cuadro de musica: los tres canales, y al PSG
+L 0x85AB al_psg Tono, volumen y ruido, a los registros
+L 0x862C lleva_canal Un canal: la nota que suena, o la orden siguiente
+L 0x8662 mueve_volumen Un paso de la envolvente de volumen
+L 0x86A8 mueve_tono Un paso de la envolvente de tono
+L 0x86F9 lee_partitura La orden o la nota siguiente
+L 0x8715 orden_salta La partitura sigue en otro sitio
+L 0x871F orden_llama Toca un trozo aparte, y vuelve
+L 0x8730 orden_periodo Una nota con su periodo y su duracion
+L 0x8777 orden_ruido El periodo del ruido
+L 0x8780 orden_sin_ruido Quita el ruido del canal
+L 0x879D orden_con_ruido Ruido en el canal
+L 0x87BA orden_baja El volumen que se le quita al canal
+L 0x87C5 orden_volumen La envolvente de volumen, y su paso
+L 0x87D8 orden_tono La envolvente de tono, y su paso
+L 0x87EB orden_sigue La partitura sigue en la direccion que viene
+L 0x87F7 orden_sale Sale de la repeticion en la ultima vuelta
+L 0x880D orden_vuelve Vuelve de un trozo; sin trozo, se acaba
+L 0x8829 para_canal El canal se para
+L 0x8832 orden_psg Escribe en un registro del PSG
+L 0x8833 sigue_guion Avanza el guion un byte
+L 0x883B saca_vuelta Saca DE de la pila del canal
+L 0x884C orden_repite Empieza una repeticion de B vueltas
+L 0x8859 orden_otra_vez Otra vuelta de la repeticion
+L 0x886E guarda_cuenta Guarda B en la pila del canal
+L 0x887D saca_cuenta Saca B de la pila del canal
+L 0x888C pon_efecto_libre En el primer canal callado
+L 0x88A2 cuenta_el_respiro En cada interrupcion
+C 0x2F89 no hace nada: el estado se queda como esta
+C 0x382D por 4
+C 0x382E y mas el uno que falta, por 5: lo que ocupa cada trozo
+C 0x3B64 repite con las que quedan de la fila
+C 0x3DD9 si no esta por la izquierda, sigue
+C 0x3EBF hueco para algo que en este juego no hace falta
+C 0x3EC0 otro hueco igual
+C 0x41AF por 2, y luego por 3: tres bytes por tramo
+C 0x4A0A la rutina de siempre de los que no necesitan nada
+C 0x829C repite con la linea siguiente
+C 0x2AF7 las doce estatuas acaban el juego
+C 0x2AFE pero antes tiene que haberse ido el ultimo corazon
+C 0x2B65 solo si ha caido por abajo; si es por arriba, no pasa nada
+D 0x0100 0x0103 jp_viejo Un salto al cargador que no se usa: el juego entra en 0x0103
+D 0x0122 0x0124 estado La rutina que se llama en cada vuelta
+D 0x0124 0x1F67 dibujos Los dibujos de los personajes: ancho, alto y puntos; y los que van por piezas
+D 0x1F67 0x2571 dibujos_2 El de las vidas, que es un martillo, y mas personajes
+D 0x2571 0x2755 dibujos_3 El del corazon, y mas personajes
+D 0x2A26 0x2A27 suelto_1 Un ret al que no llega nadie
+D 0x338C 0x338D suelto_2 Un ret al que no llega nadie
+D 0x33BD 0x33E9 nivel La tabla del nivel y la ventana: medidas, y donde esta cada cosa
+D 0x3D55 0x3D5F suelto_3 Sumar la esquina de la ventana a B y C; nadie lo llama
+D 0x3DA6 0x3DB1 suelto_4 La direccion de color de una celda; nadie lo llama
+D 0x3EC1 0x3FC1 tabla_del_reves Cada byte de un dibujo, del reves; se lee desde el medio
+D 0x3FC1 0x3FD1 sitios_del_cuadro Donde se monta el cuadro y donde va en la pantalla, y la loseta vacia
+D 0x4073 0x4088 suelto_5 Animar segun el tipo; nadie lo llama
+D 0x454A 0x4550 suelto_6 Otra entrada a crear una ficha; nadie la llama
+D 0x45A2 0x45A4 suelto_7 Otra entrada a los suelos; nadie la llama
+D 0x479E 0x488C tipos Los 34 tipos, siete bytes: margen, la rutina de siempre, la tabla de rutinas por estado y la de dibujos
+D 0x488C 0x48FA estados Las rutinas de cada estado, tipo por tipo
+D 0x48FA 0x4A0A posturas El dibujo de cada postura; el bit 15 le da la vuelta
+D 0x4A0B 0x4A10 teclas_truco Las dos teclas del truco: E y V
+D 0x4A10 0x4A21 teclas Las ocho teclas: Q, A, O, P, espacio, RETURN, STOP y BS
+D 0x4A21 0x4A55 medidas_para_chocar Alto y ancho de cada tipo
+D 0x4A55 0x4B4A lista_del_nivel Las 61 cosas del juego: tipo, Y y X; 0xFF acaba
+D 0x4B4A 0x4B67 lista_del_final Las siete cosas del final
+D 0x4B67 0x4B90 animaciones_heroe Las animaciones del heroe
+D 0x4B90 0x4BB3 entradas Donde se aparece en cada zona: la columna de la ventana, la X y el lado
+D 0x4BB3 0x4CBF animaciones Las animaciones y recorridos de los demas, y de donde sale lo que sueltan
+D 0x4CBF 0x4CC3 colores_relampago Los cuatro colores del relampago
+D 0x4CC3 0x4CC9 donde_ulises Donde va el letrero del titulo
+D 0x4CC9 0x4CCF sitios_vidas Donde va cada una de las tres vidas
+D 0x4CCF 0x4CE7 sitios_corazones Donde va cada uno de los doce corazones
+D 0x4CE7 0x4CF7 losetas_del_agua Las cuatro parejas de losetas que se cambian en la zona 1
+D 0x4CF7 0x4D37 olas Las dos olas, que se giran punto a punto; en la cinta, 0xFF
+D 0x4D37 0x4D94 recorridos_final Los recorridos del final
+D 0x4D94 0x4D9A donde_game_over Donde va el GAME OVER
+D 0x4D9A 0x4D9F zonas_de_color Hasta que X, y que color
+D 0x4D9F 0x4DC1 color_del_tipo El color de cada tipo; con el bit 1, el de la zona, y con el 0, ninguno
+D 0x4DC1 0x55C1 losetas Las 256 losetas, ocho bytes cada una
+D 0x55C1 0x56C1 colores_losetas El color de cada loseta
+D 0x56C1 0x5781 losetas_del_fuego Las otras 24 losetas del fuego de la zona 3
+D 0x5781 0x5929 bloques_0 Los bloques de la zona 0: cuatro losetas cada uno
+D 0x5929 0x5CA9 bloques_1 Los bloques de la zona 1
+D 0x5CA9 0x5F9D bloques_2 Los bloques de la zona 2
+D 0x5F9D 0x6141 bloques_3 Los bloques de la zona 3
+D 0x6141 0x63A1 mapa_0 El mapa de la zona 0: 8 filas de 76 celdas
+D 0x63A1 0x6569 celdas_0 Las celdas de la zona 0: cuatro bloques en fila
+D 0x6569 0x67C9 mapa_3 El mapa de la zona 3
+D 0x67C9 0x69B1 celdas_3 Las celdas de la zona 3
+D 0x69B1 0x6C11 mapa_1 El mapa de la zona 1
+D 0x6C11 0x6E69 celdas_1 Las celdas de la zona 1
+D 0x6E69 0x70C9 mapa_2 El mapa de la zona 2
+D 0x70C9 0x7499 celdas_2 Las celdas de la zona 2
+D 0x7499 0x74C1 zonas Las cuatro zonas: mapa, celdas, bloques, alto de la ventana y columna donde empiezan
+D 0x74C1 0x7B2F suelos Los suelos y paredes: que hay en cada pantalla, y sus medidas
+D 0x7B2F 0x7D2F cuerdas Las cuerdas: que hay en cada pantalla, donde van, a que zona llevan y su rutina
+D 0x7D2F 0x7DC4 delante Lo que tapa a los personajes: que hay en cada pantalla, y donde
+D 0x7DC4 0x8000 relleno_1 Sin usar: 0xFF
+D 0x8047 0x8054 suelto_8 Quitar el gancho de la interrupcion; nadie lo llama
+D 0x80C3 0x80CC palancas Que teclas valen las ocho direcciones de la palanca, y un ret
+D 0x8194 0x81AB suelto_9 Copiar ocho bytes a la VRAM; nadie lo llama
+D 0x81C5 0x81DE suelto_10 Llenar un trozo de la VRAM con la BIOS; nadie lo llama
+D 0x8204 0x8212 trozo_del_marcador El marcador, de una pieza: donde va, su mapa y sus dibujos; dos veces
+D 0x84B6 0x84D4 ordenes Las rutinas de las quince ordenes de la partitura
+D 0x84D4 0x84D5 envolvente_vacia Una envolvente que no hace nada
+D 0x88AC 0x88B1 gancho_viejo Los cinco bytes del gancho de la BIOS: se guardan aqui, y se ejecutan
+D 0x88B1 0x88FD efectos_1 El trueno, y el golpe en el agua
+D 0x88FD 0x8902 silencio Una partitura que calla
+D 0x8902 0x89DC efectos_2 La estatua, el martillazo, la serpiente y la muerte
+D 0x89DC 0x8D58 musica_datos La musica del titulo, en tres voces
+D 0x8D58 0x9990 memoria Las variables, las fichas y los mapas; en la cinta, 0xFF
+D 0x9990 0x9A90 mapa_del_marcador Que dibujo va en cada celda: 8 filas de 32
+D 0x9A90 0xAA90 losetas_del_marcador Los 256 dibujos del marcador: ocho bytes y sus ocho colores
+D 0xAA90 0xB000 relleno_2 Sin usar: 0xFF

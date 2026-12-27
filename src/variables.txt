@@ -1,0 +1,155 @@
+0122 la rutina de cada vuelta
+33bd columna donde empieza la zona
+33bf cuantas losetas hay
+33c1 ancho de la zona, en celdas
+33c7 el mapa de la zona
+33cb los bloques de la zona
+33cd las celdas de la zona
+33cf los dibujos de las losetas
+33d1 los colores de las losetas
+33d3 las zonas de color
+33d5 los suelos de cada pantalla
+33d7 las cuerdas de cada pantalla
+33d9 lo de delante de cada pantalla
+33db la lista de cosas del nivel
+33dd la lista viva del nivel
+33df columna del cuadro en la pantalla
+33e0 linea del cuadro, en la pantalla
+33e1 alto del cuadro, en losetas
+33e2 ancho del cuadro, en losetas
+33e4 linea del cuadro en la pantalla
+33e5 alto de la ventana, en puntos
+33e7 ancho de la ventana, en medias losetas
+3f41 la tabla del reves, por la mitad
+3fc1 donde va el cuadro en la VRAM
+3fc3 donde se monta el cuadro
+3fc5 donde van los colores en la VRAM
+3fc7 la ultima columna a la que llega la ventana
+3fc9 la loseta vacia, linea 0
+3fca la loseta vacia, linea 1
+3fcb la loseta vacia, linea 2
+3fcc la loseta vacia, linea 3
+3fcd la loseta vacia, linea 4
+3fce la loseta vacia, linea 5
+3fcf la loseta vacia, linea 6
+3fd0 la loseta vacia, linea 7
+479e los siete bytes de cada tipo
+47a3 los siete bytes de cada tipo, desde la tabla de dibujos
+4a10 las ocho teclas
+4a21 alto y ancho para chocar
+4b7b cuanto avanza el salto
+4cf7 las olas, los dibujos de dos losetas
+4d16 el final de la primera ola
+4d17 el principio de la segunda ola
+4d36 el final de la segunda ola
+4d9f el color de cada tipo
+55c1 el color de la loseta del cielo
+8054 el gancho de la interrupcion
+84b6 las rutinas de las ordenes de musica
+84d4 una envolvente que no hace nada
+88ac los cinco bytes del gancho de la BIOS
+88fd el silencio
+89dc la musica, voz A
+8ae6 la musica, voz C
+8bc2 la musica, voz B
+8d58 el mando de ahora
+8d59 el mando de antes
+8d5d cuantas vidas se pierden cada vez
+8d5e se deja a medias la vuelta por las fichas
+8d5f la semilla del azar
+8d66 su X, antes de moverse
+8d68 su Y, antes de moverse
+8d69 alto del que se mira
+8d6a ancho del que se mira
+8d6b que se busca: suelos o cuerdas
+8d6c el suelo con que ha topado
+8d6e la pared con que ha topado
+8d70 cuadros que cuenta la interrupcion
+8d7b cuadros desde la ultima vuelta
+8d7c columna de la ventana
+8d7e linea de arriba de la ventana
+8d80 losetas que corre la ventana
+8d81 columna de la pieza o la figura
+8d82 fila de la pieza o la figura
+8d83 alto de la pieza o la figura
+8d84 ancho de la pieza o la figura
+8d85 columnas que se ven
+8d86 filas que se ven
+8d87 la figura va del reves
+8d88 hacia donde no corre la ventana
+8d89 la figura va encima de lo que haya
+8d8a columnas que se quedan fuera por la izquierda
+8d8c Y de la figura
+8d8d el resto de la X, en medias losetas
+8d8e la figura va corrida media loseta
+8d8f encima o con mascara
+8d90 el color que va cambiando
+8d91 sprites que lleva
+8d95 la pila, para volver a ponerla
+8d97 el canal A de la musica
+8d98 el canal A, desde el segundo byte
+8db0 el canal B de la musica
+8dc9 el canal C de la musica
+8de2 periodo del ruido, si ha cambiado
+8de3 la mezcla del PSG
+8de4 que canal se esta llevando
+8de5 la pila del canal A
+8def la pila del canal B
+8df9 la pila del canal C
+8e02 antes del mapa de losetas de la ventana
+8e03 el mapa de losetas de la ventana
+8fc3 las olas, como estaban al principio
+9002 el final del mapa de losetas de la ventana
+9003 los colores del cuadro
+9004 los colores del cuadro, desde el segundo
+9203 los dibujos de los sprites
+9603 la tabla de sprites
+9851 es el titulo
+9852 respiro tras empezar
+9853 X donde ha pisado
+9855 Y donde ha pisado
+9856 columna de la ventana donde ha pisado
+9858 la zona donde ha pisado
+9859 hacia donde no corria la ventana donde ha pisado
+985a la cuerda en que esta
+985c la zona
+985d la zona a la que va
+985e lo que estaba haciendo
+985f la postura que tenia
+9860 vidas
+9861 estatuas tocadas
+9862 vueltas de respiro
+9863 vueltas del titulo en esta zona
+9864 alto del primero
+9865 ancho del primero
+9866 alto del segundo
+9867 ancho del segundo
+9868 quien lo suelta
+986a de donde sale por la derecha
+986c de donde sale por la izquierda
+986e la roca ya ha elegido lado
+986f martillazos que aguanta la serpiente
+9870 vueltas hasta el hueso siguiente
+9871 las gotas de la lluvia
+98ad el dibujo que se repite
+98af vueltas de relampago
+98b0 las olas ya estan guardadas
+98b1 vueltas hasta el fantasma siguiente
+98b2 la marca de antes de las fichas
+98b3 las fichas, a cero
+98c3 la ficha del heroe
+98c6 lo que hace el heroe
+98c9 cuenta del heroe
+98cd la postura del heroe
+98cf la Y del heroe
+98d0 la X del heroe
+98d4 la primera ficha de los demas
+997e la ficha del martillo
+998f la marca de despues de las fichas
+9990 fin de las variables
+c200 el cuadro que se monta
+f3e0 RG1SAV: el registro 1 del VDP
+f3eb BDRCLR: el color del borde
+fcc0 EXPTBL: la ranura de la BIOS
+fd9f H.TIMI: el gancho de la interrupcion
+fda0 H.TIMI, la direccion

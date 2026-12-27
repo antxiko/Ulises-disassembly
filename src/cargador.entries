@@ -1,0 +1,2 @@
+0xC000  # el BIN se ejecuta aqui
+0xC05B  # CALSLT: jp puesto en 0x001C (0xC021)
